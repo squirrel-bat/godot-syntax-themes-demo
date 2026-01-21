@@ -2,7 +2,7 @@
 
 This repository contains the source code for the website [Godot Syntax Themes Demonstration](https://squirrel-bat.github.io/godot-syntax-themes-demo/)[^1], which is a live demonstration of all themes currently available in the [godot-syntax-themes](https://github.com/godotengine/godot-syntax-themes) repository!
 
-[^1]: Very catchy name, I know.
+[^1]: very catchy name, I know. 😜
 
 ## Development
 
