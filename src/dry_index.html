@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" lang="en" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="./favicon-128.png"
+      sizes="16x16 32x32 64x64 128x128"
+      type="image/png"
+    />
+    <link rel="apple-touch-icon" href="./favicon-128.png" />
+    <title>Godot Syntax Themes Demonstration</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./themes.css" />
+    <script src="./main.js"></script>
+    <meta
+      name="description"
+      content="A live demonstration of syntax themes for the Godot Engine's built-in script editor."
+    />
+    <meta name="theme-color" content="#3e8ecc" />
+    <!-- SEO fluff -->
+    <meta name="keywords" content="godot engine themes syntax script editor" />
+    <!-- social media embed fluff -->
+    <meta property="og:site_name" content="squirrel-bat" />
+    <meta property="og:title" content="Godot Syntax Themes Demo" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Your next syntax theme for Godot 4.x!"
+    />
+    <meta
+      property="og:url"
+      content="https://squirrel-bat.github.io/godot-syntax-themes-demo/"
+    />
+    <meta
+      property="og:image"
+      content="https://squirrel-bat.github.io/godot-syntax-themes-demo/favicon-128.png"
+    />
+  </head>
+  <body>
+    <aside id="hero">
+      <h1>
+        Your next syntax theme for
+        <img
+          src="Godot_icon.svg"
+          class="godot-icon"
+          alt="Godot Engine"
+          title="Godot Engine"
+        />
+        <span class="version">4.x</span>
+      </h1>
+    </aside>
+    <header>
+      <nav>
+        Show me the...
+        <select name="theme-selector" id="theme-selector">
+          <option value="default" selected>Default 4.5</option>
+          {{options}}
+        </select>
+        theme!
+        <button
+          id="download"
+          type="button"
+          title="Download Theme"
+          onclick="
+            window.open('https://github.com/godotengine/godot-syntax-themes')
+          "
+        >
+          Download
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="demo-wrapper">
+        <pre id="theme-demo" class="demo">
+<div><span class="keyword">class_name</span> <span class="user_type">DemoClass</span></div>
+<div><span class="keyword">extends</span> <span class="engine_type">Node</span></div>
+<div></div>
+<span title="bookmark" class="bookmark"></span><div><span class="comment"># This is a comment. Notice the bookmark to the left?</span></div>
+<div><span class="gdscript__annotation">@export</span> <span class="keyword">var</span> <span class="member_variable">some_node</span><span class="symbol">:</span> <span class="engine_type">Node</span></div>
+<div><span class="keyword">var</span> <span class="member_variable">is_awesome</span><span class="symbol">:</span> <span class="base_type">bool</span></div>
+<div><span class="keyword">var</span> <span class="member_variable">message</span><span class="symbol">: <span class="base_type">String</span> =</span> <span class="string">"It's awesome now!"</span></div>
+<div></div>
+<div><span class="gdscript__annotation">@onready</span> <span class="keyword">var</span> <span class="member_variable">child_node</span><span class="symbol">: <span class="engine_type">Node</span> =</span> <span class="gdscript__node_reference">$child</span></div>
+<div></div>
+<div></div>
+<div><span class="keyword">func</span> <span class="gdscript__function_definition">_ready</span><span class="symbol">() -> <span class="base_type">void</span>:</span></div>
+<div><span class="tab">&Tab;</span><span class="keyword">var</span> demo_tween<span class="symbol">: <span class="engine_type">Tween</span> = <span class="function">create_tween</span>()</span></div>
+<div><span class="tab">&Tab;</span>demo_tween<span class="symbol">.<span class="function">tween_property</span>(<span class="member_variable">some_node</span>, <span class="gdscript__node_path">^"rotation"</span>, <span class="number">0.25</span>, <span class="number">1.0</span>)</span></div>
+<div><span class="tab">&Tab;</span><span class="comment"># <span class="comment_markers__notice">NOTICE</span>: The following line is disabled code.</span></div>
+<div><span class="tab">&Tab;</span><span class="comment">#is_awesome = true</span></div>
+<div><span class="tab">&Tab;</span><span class="control_flow_keyword">if</span> <span class="keyword">not</span> <span class="member_variable">is_awesome</span><span class="symbol">:</span></div>
+<span class="breakpoint" title="breakpoint"></span><div><span class="tab">&Tab;</span><span class="tab">&Tab;</span><span class="function">improve</span><span class="symbol">()</span></div>
+<div></div>
+<div></div>
+<div><span class="comment"># <span class="comment_markers__warning">WARNING</span>: Unused parameter "delta" will throw a UNUSED_PARAMETER warning.</span></div>
+<div><span class="warning"><span class="keyword">func</span> <span class="gdscript__function_definition">_process</span><span class="symbol">(<span class="text">delta</span>: <span class="base_type">float</span>) -> <span class="base_type">void</span>:</span></span></div>
+<div><span class="tab">&Tab;</span><span class="comment"># <span class="comment_markers__critical">CRITICAL</span>: This really doesn't have to run every frame (and will spam the console).</span></div>
+<div><span class="tab">&Tab;</span><span class="control_flow_keyword">if</span> <span class="member_variable">is_awesome</span><span class="symbol">:</span></div>
+<div><span class="mark"><span class="tab">&Tab;</span><span class="tab">&Tab;</span><span class="gdscript__global_function">print</span><span class="symbol">(<span class="member_variable">message</span>)</span></span></div>
+<div class="current_line"><span class="tab">&Tab;</span><span class="tab">&Tab;</span><span id="brace_mismatch_example" class="brace_mismatch"></span><span class="caret"></span></div>
+<div></div>
+<div></div>
+<div><span class="doc_comment">## Documentation comment (will appear in the tooltip and script documentation)</span></div>
+<div><span class="keyword">func</span> <span class="gdscript__function_definition">improve</span><span class="symbol">() -> <span class="base_type">void</span>:</span></div>
+<div><span class="tab">&Tab;</span><span class="comment"># The following line is not typesafe!</span></div>
+<span class="executing_line" title="debugger's executing line"></span><div class="not_safe"><span class="tab">&Tab;</span><span class="member_variable">child_node</span><span class="symbol">.</span><span class="function">use_theme</span><span class="symbol">(</span><span class="gdscript__string_name">&"awesome"</span><span class="symbol">)</span></div>
+<div><span class="tab">&Tab;</span><span class="member_variable">is_awesome</span> <span class="symbol">=</span> <span class="keyword">true</span></div>
+<div></div>
+<div><span class="comment_code_region start">#region Some description that is displayed when collapsed</span></div>
+<div><span class="comment_code_region">#endregion</span></div>
+<div></div>
+<div><span class="comment_code_region start folded">#region Some other description that is also displayed when collapsed</span></div><div hidden></div>
+<div></div></pre>
+      </div>
+      <div id="partial-demos">
+        <div>
+          <h3>Completion PopUp:</h3>
+          <div class="demo-wrapper">
+            <div id="completion-demo" class="demo">
+              <div class="current_line">
+                <span class="gdscript__annotation"
+                  >@exfla<span class="caret"></span
+                ></span>
+                <div id="completion-dialog">
+                  <ul>
+                    <li>
+                      <span class="completion_existing">ex</span>port_<span
+                        class="completion_existing"
+                        >fla</span
+                      >gs_2d_physics
+                    </li>
+                    <li>
+                      <span class="completion_existing">ex</span>port_<span
+                        class="completion_existing"
+                        >fla</span
+                      >gs_2d_render
+                    </li>
+                    <li>
+                      <span class="completion_existing">ex</span>port_<span
+                        class="completion_existing"
+                        >fla</span
+                      >gs_3d_navigation
+                    </li>
+                    <li>
+                      <span class="completion_existing">ex</span>port_<span
+                        class="completion_existing"
+                        >fla</span
+                      >gs_3d_physics
+                    </li>
+                    <li>
+                      <span class="completion_existing">ex</span>port_<span
+                        class="completion_existing"
+                        >fla</span
+                      >gs_3d_render
+                    </li>
+                    <li>
+                      <span class="completion_existing">ex</span>port_<span
+                        class="completion_existing"
+                        >fla</span
+                      >gs_avoidance
+                    </li>
+                    <li class="completion_selected">
+                      <span class="completion_existing">ex</span>port_<span
+                        class="completion_existing"
+                        >f</span
+                      >i<span class="completion_existing">l</span>e_p<span
+                        class="completion_existing"
+                        >a</span
+                      >th
+                    </li>
+                  </ul>
+                  <div class="scrollbar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3>Word Highlighting:</h3>
+          <div class="demo-wrapper">
+            <pre class="demo">
+<div><span class="keyword">var</span> <span class="member_variable word_highlighted">is_awesome</span><span class="symbol">:</span> <span class="base_type">bool</span></div>
+<div></div>
+<div><span class="comment">#<span class="word_highlighted">is_awesome</span> = true</span></div>
+<div><span class="control_flow_keyword">if</span> <span class="keyword">not</span> <span class="member_variable word_highlighted word_selection">is_awesome</span><span class="caret"></span
+    ><span class="symbol">:</span></div>
+<div><span class="tab">&Tab;</span><span class="function">improve</span><span class="symbol">()</span></div>
+<div></div>
+<div><span class="keyword">func</span> <span class="gdscript__function_definition">improve</span><span class="symbol">() -> <span class="base_type">void</span>:</span></div>
+<div><span class="tab">&Tab;</span><span class="member_variable word_highlighted">is_awesome</span> <span class="symbol">=</span> <span class="keyword">true</span></div></pre>
+          </div>
+        </div>
+
+        <div>
+          <h3>Search Results:</h3>
+          <div class="demo-wrapper">
+            <pre class="demo">
+<div><span class="keyword">var</span> <span class="member_variable"><span class="search_result active">is_</span>awesome</span><span class="symbol">:</span> <span class="base_type">bool</span></div>
+<div></div>
+<div><span class="comment">#<span class="search_result">is_</span>awesome = true</span></div>
+<div><span class="control_flow_keyword">if</span> <span class="keyword">not</span> <span class="member_variable"><span class="search_result">is_</span>awesome</span
+    ><span class="symbol">:</span></div>
+<div><span class="tab">&Tab;</span><span class="function">improve</span><span class="symbol">()</span></div>
+<div></div>
+<div><span class="keyword">func</span> <span class="gdscript__function_definition">improve</span><span class="symbol">() -> <span class="base_type">void</span>:</span></div>
+<div><span class="tab">&Tab;</span><span class="member_variable "><span class="search_result">is_</span>awesome</span> <span class="symbol">=</span> <span class="keyword">true</span></div></pre>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div>
+        <span>
+          © 2026 - present
+          <a
+            href="https://github.com/squirrel-bat"
+            target="_blank"
+            rel="noopener"
+            >squirrel-bat</a
+          >. Website
+          <a
+            href="https://github.com/squirrel-bat/godot-syntax-themes-demo"
+            target="_blank"
+            rel="noopener"
+            >source code on GitHub</a
+          >.
+        </span>
+
+        <span id="mode-toggle">
+          <span class="light">Light</span>
+          <label for="is-dark"><input type="checkbox" id="is-dark" /></label>
+          <span class="dark">Dark</span>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
